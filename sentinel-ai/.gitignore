@@ -1,0 +1,229 @@
+
+# ==============================
+# Environment variables & secrets
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# Python virtual environments
+# ==============================
+venv/
+.venv/
+env/
+
+# ==============================
+# Python cache files
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ==============================
+# Testing & coverage
+# ==============================
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ==============================
+# IDE & editor files
+# ==============================
+.vscode/
+.idea/
+*.swp
+
+# ==============================
+# Logs & temporary files
+# ==============================
+*.log
+logs/
+tmp/
+temp/
+
+# ==============================
+# Database files & backups
+# ==============================
+*.sql
+*.sqlite3
+*.db
+*.dump
+
+# ==============================
+# Frontend dependencies & builds
+# ==============================
+node_modules/
+dist/
+build/
+.next/
+
+# ==============================
+# OS-generated files
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# ML artifacts (generated)
+# ==============================
+*.pkl
+*.joblib
+```
+
+A few important points:
+
+- `requirements.txt` should be committed. It allows others to install your Python dependencies.
+- `.env.example` should be committed, but it must contain placeholders, not real credentials.
+- `venv/` should never be committed.
+- Don't commit real security logs, database exports, API keys or private datasets.
+- We can later add selected synthetic sample datasets to GitHub intentionally.
+
+# 3. Create `.env.example`
+
+Inside `backend/`, create `.env.example`:
+
+```env
+DATABASE_URL=mysql+pymysql://root:YOUR_ENCODED_PASSWORD@localhost:3306/sentinelai
+
+NVIDIA_API_KEY=your_nvidia_api_key
+NVIDIA_MODEL=your_selected_model
+
+VIRUSTOTAL_API_KEY=your_virustotal_api_key
+
+PINECONE_API_KEY=your_pinecone_api_key
+PINECONE_INDEX=sentinelai
+```
+
+These are placeholders only. We will configure the actual API keys when we integrate those services.
+
+**Security warning:** You previously shared your MySQL password in this conversation. I recommend changing it in MySQL before proceeding. Keep the new password only in your local `.env` file.
+
+# 4. Push your code to GitHub
+
+Open PowerShell and navigate to your project root:
+
+```powershell
+cd C:\Users\Ritesh\SentinelAI\sentinel-ai
+```
+
+First, check whether this is already a Git repository:
+
+```powershell
+git rev-parse --show-toplevel
+```
+
+If Git reports that this isn't a repository, initialize it:
+
+```powershell
+git init
+```
+
+Now check your Git status:
+
+```powershell
+git status
+```
+
+Make sure `.env` and `backend/venv/` are not listed as files to be committed.
+
+If `.env` was previously tracked by Git, remove it from tracking:
+
+```powershell
+git rm --cached backend/.env
+```
+
+Only run that command if Git says the file is tracked.
+
+### Create your first commit
+
+```powershell
+git add .
+git status
+```
+
+Review the staged files carefully. Then:
+
+```powershell
+git commit -m "Initial commit: SentinelAI backend and event ingestion"
+```
+
+### Connect your GitHub repository
+
+1. Open <Link url="https://github.com/new" title="GitHub"/>.
+2. Create a repository named `SentinelAI`.
+3. Keep it public if you want recruiters to view your project, or private while developing.
+4. Don't initialize it with a README, `.gitignore` or license if you already have local files for those.
+
+Then connect it:
+
+```powershell
+git remote add origin https://github.com/YOUR_USERNAME/SentinelAI.git
+
+git branch -M main
+
+git push -u origin main
+```
+
+If you already have a remote configured, check it with:
+
+```powershell
+git remote -v
+```
+
+Don't add a second `origin` unnecessarily.
+
+# 5. What should your first GitHub commit contain?
+
+<box border radius="lg" padding={3} gap={2}>
+  <row align="center" gap={2}>
+    <icon name="github" size="xl"/>
+    **SentinelAI**
+    <badge color="success">Initial release</badge>
+  </row>
+  <text color="secondary" size="xs">Autonomous Security Investigation & Threat Intelligence Platform</text>
+  <divider color="subtle"/>
+  <row align="center" justify="between">
+    Backend API
+    <badge color="success">Included</badge>
+  </row>
+  <row align="center" justify="between">
+    MySQL integration
+    <badge color="success">Included</badge>
+  </row>
+  <row align="center" justify="between">
+    Event ingestion and retrieval
+    <badge color="success">Included</badge>
+  </row>
+  <row align="center" justify="between">
+    Swagger documentation
+    <badge color="success">Included</badge>
+  </row>
+  <row align="center" justify="between">
+    Hybrid AI detection
+    <badge color="secondary">Upcoming</badge>
+  </row>
+  <row align="center" justify="between">
+    LangGraph + NVIDIA NIM
+    <badge color="secondary">Upcoming</badge>
+  </row>
+  <row align="center" justify="between">
+    React dashboard
+    <badge color="secondary">Upcoming</badge>
+  </row>
+</box>
+
+# 6. What we'll do after pushing
+
+Once your initial code is safely on GitHub, we'll continue with:
+
+1. Create the `Incident` database model.
+2. Implement the ML anomaly detection pipeline using Isolation Forest.
+3. Add rule-based detection using Sigma-style rules.
+4. Build event correlation and incident creation.
+5. Evaluate the detection engine using synthetic security datasets.
+
+We'll also make sure to evaluate the ML model against a baseline rather than simply generating arbitrary anomaly scores.
+
+**For now, complete the GitHub push first.** Share your GitHub repository link once it's pushed, and we'll continue developing SentinelAI from this checkpoint.
